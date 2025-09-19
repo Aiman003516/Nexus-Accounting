@@ -1,0 +1,45 @@
+﻿<Window x:Class="AccountingSoftware.Views.AccountDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Account Details" Height="450" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="Account Number:" VerticalAlignment="Center" Margin="5"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="TxtAccountNumber" Margin="5"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Account Name:" VerticalAlignment="Center" Margin="5"/>
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="TxtAccountName" Margin="5"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="Account Type:" VerticalAlignment="Center" Margin="5"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" x:Name="CmbAccountType" Margin="5">
+            <ComboBoxItem Content="Asset"/>
+            <ComboBoxItem Content="Liability"/>
+            <ComboBoxItem Content="Equity"/>
+            <ComboBoxItem Content="Revenue"/>
+            <ComboBoxItem Content="Expense"/>
+        </ComboBox>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="Description:" VerticalAlignment="Center" Margin="5"/>
+        <TextBox Grid.Row="3" Grid.Column="1" x:Name="TxtDescription" Margin="5" Height="80" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+        <CheckBox Grid.Row="4" Grid.Column="1" x:Name="ChkIsActive" Content="Is Active" VerticalAlignment="Top" Margin="5"/>
+
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtnSave" Content="Save" Width="80" Margin="5" Padding="10,5" IsDefault="True" Click="BtnSave_Click"/>
+            <Button x:Name="BtnCancel" Content="Cancel" Width="80" Margin="5" Padding="10,5" IsCancel="True" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

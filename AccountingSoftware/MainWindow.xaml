@@ -1,0 +1,33 @@
+﻿<Window x:Class="AccountingSoftware.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Nexus Accounting" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#FF2D3E50">
+            <StackPanel Margin="10">
+                <Label Content="Nexus Accounting" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                <Separator Margin="0,10" />
+
+                <Button x:Name="BtnDashboard" Content="Dashboard" Margin="5" Padding="10" Click="BtnDashboard_Click"/>
+                <Button x:Name="BtnChartOfAccounts" Content="Chart of Accounts" Margin="5" Padding="10" Click="BtnChartOfAccounts_Click"/>
+                <Button x:Name="BtnJournalEntries" Content="Journal Entries" Margin="5" Padding="10" Click="BtnJournalEntries_Click"/>
+                <Button x:Name="BtnGeneralLedger" Content="General Ledger" Margin="5" Padding="10" Click="BtnGeneralLedger_Click"/>
+                <Button x:Name="BtnIncomeStatement" Content="Income Statement" Margin="5" Padding="10" Click="BtnIncomeStatement_Click"/>
+                <Button x:Name="BtnBalanceSheet" Content="Balance Sheet" Margin="5" Padding="10" Click="BtnBalanceSheet_Click"/>
+
+            </StackPanel>
+        </Border>
+
+        <Frame Grid.Column="1" x:Name="MainFrame" NavigationUIVisibility="Hidden" Background="#FFEBF0F5"/>
+
+    </Grid>
+</Window>

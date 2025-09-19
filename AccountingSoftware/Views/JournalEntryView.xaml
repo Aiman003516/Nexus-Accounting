@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="AccountingSoftware.Views.JournalEntryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="950">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="New Journal Entry" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Column="0" Content="Date:" VerticalAlignment="Center"/>
+            <DatePicker Grid.Column="1" x:Name="DpEntryDate" VerticalAlignment="Center" Margin="5"/>
+            <Label Grid.Column="2" Content="Description:" VerticalAlignment="Center" Margin="20,0,0,0"/>
+            <TextBox Grid.Column="3" x:Name="TxtDescription" VerticalAlignment="Center" Margin="5"/>
+        </Grid>
+
+        <DataGrid Grid.Row="2" x:Name="JournalLinesDataGrid" Margin="0,15" 
+                  AutoGenerateColumns="False" CanUserAddRows="True"
+                  CellEditEnding="JournalLinesDataGrid_CellEditEnding">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Account #" Binding="{Binding AccountNumber}" Width="1.5*"/>
+                <DataGridTextColumn Header="Account Name" Binding="{Binding AccountName}" IsReadOnly="True" Width="3*"/>
+                <DataGridTextColumn Header="Debit" Binding="{Binding Debit, StringFormat=N2}" Width="2*"/>
+                <DataGridTextColumn Header="Credit" Binding="{Binding Credit, StringFormat=N2}" Width="2*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock Text="Totals:" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock x:Name="TotalDebitTextBlock" Text="$0.00" Margin="20,0" FontWeight="Bold" MinWidth="100" TextAlignment="Right" VerticalAlignment="Center"/>
+            <TextBlock x:Name="TotalCreditTextBlock" Text="$0.00" Margin="20,0" FontWeight="Bold" MinWidth="100" TextAlignment="Right" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button x:Name="BtnSave" Content="Save Entry" Width="100" Margin="5" Padding="10,5" Click="BtnSave_Click"/>
+            <Button x:Name="BtnCancel" Content="Clear Form" Width="100" Margin="5" Padding="10,5" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
